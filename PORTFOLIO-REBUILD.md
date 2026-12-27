@@ -4,6 +4,224 @@ Snapshot dated 27 December 2026 · Product Manager, AI & Data · Lalitpur, Nepal
 
 Keep this original Markdown file. It contains the public copy, design decisions, build sequence, acceptance checks and a complete offline archive of all 13 site files. A rendered copy or PDF may omit the archive. Later edits to the website will not update this snapshot.
 
+## Portfolio redesign interview checkpoint — 27 December 2026
+
+**Private working notes. Keep this file out of published site assets.** The interview is paused. This checkpoint supersedes the earlier interview state in `portfolio-interview.md`. The original guide resumes at [Choose a starting point](#choose-a-starting-point) and describes the existing site. Its restore instructions apply only when explicitly restoring that snapshot.
+
+| Round | Subject | Status |
+|---|---|---|
+| 1 | Identity and audience | Complete |
+| 2 | Personal brand | Complete |
+| 3 | Structure and content | Complete |
+| 4 | Visual identity | Complete, open to later revision |
+| 5 | Case studies and research | Deferred, Q51–Q66 unanswered |
+| 6 | Personal narrative and copy | Deferred before questioning |
+| 7 | Technical architecture and publishing | Deferred before questioning |
+| Final | Complete brief and approval | Pending |
+
+### Resume in a new chat
+
+> Use $grilling and read PORTFOLIO-REBUILD.md. Rounds 1–4 are complete. Rounds 5–7 were deferred. Resume from Round 5 unless I specify otherwise. Preserve all confirmed decisions and keep recommendations separate from approvals. Do not implement the redesign until I approve the complete brief. Use a separate development branch and leave the live website untouched.
+
+When Rujen resumes, incorporate any new answers first. Ask independent questions together, recommend an answer that “yes” accepts, then wait. Look up available facts before asking. Revisit only decisions affected by new answers.
+
+### Context for the next interviewer
+
+Rujen wants a personal and professional website hosted on GitHub that can grow with his career, research and independent projects. The résumé-informed interview replaced the initial generic questions. The source was `D:/Work/Resume_Rujen_2026_Dec.pdf`. Rujen mentioned an update, so check the latest résumé before finalizing public copy.
+
+The résumé described 5+ years in product and agile delivery. It covered Ycotek (2025–present as recorded), Sipradi (2024–2025), Leapfrog (2019–2023), and earlier training, SME products and pricing work at Vianet and Worldlink. Research topics included Nepal Stock Exchange prediction with a convolutional neural network, economic input–output analysis, digital adoption and growth in South Asia, and external borrowing and foreign exchange reserves. Verify findings and publication rights before using these examples.
+
+The existing single page uses “Rujen S.”, navy and teal, an animated network sphere, three expandable work summaries, research under Education, and email and LinkedIn links. Its project illustrations are conceptual. The redesign decisions below take precedence for future work.
+
+At interview time the local branch was `rs_26`. The remote pointed to `shakyarjn/shakyarjn.github.io`, and the cached remote `main` contained a CNAME for `www.shakyarujen.com.np`. The actual Pages publishing source was unverified. Check it before development. Keep the live site, domain and deployment settings untouched. This checkpoint authorizes documentation only.
+
+### Round 1 — Identity, ambition and audience
+
+These are Rujen’s answers, including recommendations he accepted. The percentages describe priorities, not measured visitor data.
+
+- **Q1 — Identity.** A + H. AI & Data Product Manager and researcher/technology practitioner.
+- **Q2 — Motivation.** Rujen wrote “B to E”. The working interpretation was B through E inclusive — international or remote opportunities, authority in AI and product management, consulting and entrepreneurship. No ranking was established.
+- **Q3 — Five-year ambition.** B + E + F. Head, Director or VP of Product, founding a company and academic work. No fixed sequence.
+- **Q4 — Audience.** International hiring managers and product leaders 35%, founders and executives 25%, recruiters 20%, peers 10%, academic collaborators 5%, general visitors 5%.
+- **Q5 — Expertise.** Product strategy 35%, AI and technical work 25%, business and economics 15%, leadership and execution 15%, research 10%. Rujen plans to deepen his data science and machine learning skills. Distinguish learning goals from demonstrated experience.
+- **Q6 — Writing.** A mix of product teardowns, AI experiments, product lessons, economics, data analysis, Nepal’s digital transformation, research and personal essays. No publishing schedule agreed.
+- **Q7 — Personality.** 4/5. Strong personal identity with professional depth.
+- **Q8 — Nepal.** B. Subtle cultural, visual and storytelling references.
+- **Q9 — Opportunities.** Networking, advice and mentorship, research collaboration and startup partnerships, with discreet openness to employment.
+- **Q10 — Visitor takeaway.** B + C + D. Build AI and data products that improve decisions. Connect technology, economics, data and human behaviour with business strategy and execution. Final homepage copy remains open.
+
+### Round 2 — Personal brand and intellectual identity
+
+- **Q11 — Identity weighting.** B. Product Manager 50%, Researcher 30%, Builder 20%. These weights describe identity, separate from the subject mix in Round 1.
+- **Q12 — Name.** E. Rujen Shakya with an RS monogram.
+- **Q13 — Introduction.** C. “Product Manager. Researcher. Builder.”
+- **Q14 — Connecting theme.** A + B + D. Better decision-making through data, understanding complex systems and putting research into practice.
+- **Q15 — Technical portfolio.** Reserve space for completed projects, experiments and technical writing. Rujen will build these over time. No invented projects or publication claims.
+- **Q16 — Research ambitions.** Independent research and occasional publications, academic collaboration and peer-reviewed work, and applied research in technology companies. A PhD remains a possibility.
+- **Q17 — Subject priorities.** AI product management, data science and machine learning, applied economics and econometrics, technology and economic development, then product strategy and entrepreneurship. Nepal’s digital economy is a distinctive area of application.
+- **Q18 — Voice.** Curious, thoughtful, direct, confident, concise, warm and approachable. More analytical in research and technical writing.
+- **Q19 — Opinions.** C. Express independent views supported by reasoning and evidence.
+- **Q20 — Personal material.** Personal journey, hobbies, reading, principles, current interests and personal projects. Select other material only where meaningful.
+- **Q21 — Entrepreneurship.** Mention entrepreneurial interests and build a public record of independent projects over time.
+- **Q22 — Site concept.** A personal home for work, research, writing and experiments, with the polish of a professional portfolio and room for publishing. Communicate value in 30 seconds and reward a longer visit.
+
+### Round 3 — Structure, content and experience
+
+- **Q23 — Redesign boundary.** C. Retain useful elements and explore a substantially different design. Use a new branch only after brief approval. No changes to the existing live site.
+- **Q24 — Architecture.** A homepage that tells a complete story, with dedicated pages for deeper exploration.
+- **Q25 — Navigation.** Home, About, Work, Research, Writing, Lab, Contact. Integrate experience, education and skills into About and Work.
+- **Q26 — Empty sections.** Prepare the structure privately and reveal sections as substantive content becomes available. Briefly introduce technical interests on the homepage. Avoid empty public pages.
+- **Q27 — Homepage order.** Introduction, personal narrative, selected work, research, writing, lab, personal interests, contact. Show Writing and Lab highlights when ready.
+- **Q28 — Case-study depth.** Concise summaries plus two or three selected deep dives demonstrating product judgment.
+- **Q29 — Flagship work.** Lead with Ycotek’s higher-education AI analytics and ETL roadmaps and Sipradi’s executive BI dashboards and customer research. Feature Leapfrog’s distributed healthcare and EdTech delivery as supporting work. Keep Vianet and Worldlink in the career history.
+- **Q30 — Evidence.** Subject to confidentiality and permission, use employer names, general responsibilities, anonymized decisions, recreated dashboards with synthetic data, reconstructed workflows or diagrams, and personal reflections. Use metrics and original screenshots only with evidence and clearance. No individual artifact has been cleared here.
+- **Q31 — Research format.** Accessible summaries with methods, findings and limitations. Add interactive visualizations and reproducible notebooks where data and code can be published.
+- **Q32 — Now.** Start with a small About section for current work, learning, research, reading and future interests.
+- **Q33 — Résumé.** D. Available upon request only. No public résumé download or HTML résumé.
+- **Q34 — Contact.** B. LinkedIn only. Existing [LinkedIn profile](https://www.linkedin.com/in/shakyarujen). Omit public email, forms and scheduling links from the redesign.
+- **Q35 — Feeling.** Intelligent and analytical, minimal and timeless, sophisticated and approachable, with subtle calm and technological elements.
+- **Q36 — Originality.** 4/5. Bespoke art direction, illustrations and interactions while preserving readability, accessibility, navigation and performance.
+
+### Round 4 — Visual identity and art direction (complete)
+
+**Rujen accepted every recommendation in Q37–Q50** and may revisit individual choices later. The alternatives below are retained for context. Approval of the visual direction does not authorize implementation.
+
+#### Q37 — Which design directions should dominate?
+
+A editorial minimalism, B computational elegance, C modern academic, D premium technology, E personal and artistic, F Swiss international.
+
+**Recommendation:** A 35%, B 30%, F 20%, C 10%, E 5%. Combine generous whitespace and precise grids with mathematical graphics and restrained personal details.
+
+#### Q38 — Which references resonate, and what should we avoid?
+
+Review [Brittany Chiang](https://brittanychiang.com/), [Distill](https://distill.pub/) and [Josh Comeau](https://www.joshwcomeau.com/). Invite other examples and specific likes or dislikes.
+
+**Recommendation:** Combine Chiang’s professional hierarchy, Distill’s visual research explanations and Comeau’s personal approach to technical teaching.
+
+#### Q39 — How should themes work?
+
+A light only, B dark only, C both with light default, D both with dark default, E follow system preference with a manual toggle.
+
+**Recommendation:** E. Give both themes equal design attention.
+
+#### Q40 — Which palette feels most personal?
+
+| Option | Palette | Colours in order |
+|---|---|---|
+| A | Ink and paper | Warm ivory `#F8F7F4`, charcoal `#202124`, slate `#626970`, deep blue `#2455A6` |
+| B | Himalayan mineral | Limestone `#F5F3EE`, deep slate `#172A32`, mountain teal `#176B69`, muted copper `#AC603F` |
+| C | Midnight intelligence | Midnight `#090E16`, graphite `#151D29`, soft white `#EDF2F7`, electric teal `#42E8CB` |
+| D | Monochrome precision | White `#FAFAFA`, black `#111111`, neutral grey `#737373`, signal orange `#D94E20` |
+| E | Academic indigo | Parchment `#F7F6F2`, ink `#191B2A`, indigo `#4338CA`, muted lavender `#A8A3C7` |
+
+**Recommendation:** B with a complementary dark palette if both themes are chosen.
+
+#### Q41 — Which typography should define the site?
+
+A modern sans-serif, B editorial serif, C geometric sans-serif, D monospace, E a combination.
+
+**Recommendation:** E. Newsreader for the name and prominent headings, Inter for body and navigation, IBM Plex Mono for technical labels, metadata and code.
+
+#### Q42 — What should dominate the first screen?
+
+A typography, B portrait, C generative artwork, D editorial split with portrait, E interactive composition.
+
+**Recommendation:** A + C. Lead with Rujen Shakya, the three-part introduction, a short description and “Explore work”, paired with an original computational visualization.
+
+#### Q43 — Where should photography appear?
+
+A large hero portrait, B small hero portrait, C prominent About portrait, D photography throughout, E no personal photography. An untracked local image was observed at `assets/profile_socials.png`. Its use is undecided.
+
+**Recommendation:** C. Consider candid images later.
+
+#### Q44 — What visual concept represents the intellectual identity?
+
+A evolving network, B mathematical landscape, C generative data points, D Nepal-inspired contours, E complex systems simulation, F economic data abstraction, G constellation of disciplines, H no central illustration.
+
+**Recommendation:** B + C + D. A mathematical surface made of points and contours that subtly suggests the Himalayas. Consider repeating the motif across the site.
+
+#### Q45 — How should Nepal influence the design?
+
+A Himalayan contours, B Newari geometry, C architectural and landscape colours, D Kathmandu and Lalitpur photography, E occasional Devanagari, F coordinates and local time, G Nepal-focused research and writing, H location only.
+
+**Recommendation:** A + C + G with occasional D and F.
+
+#### Q46 — How much motion should the site use?
+
+1 almost static, 2 subtle transitions, 3 scroll reveals and animated diagrams, 4 bespoke artwork and page transitions, 5 cinematic scrolling.
+
+**Recommendation:** 3.5/5. One distinctive animated centerpiece, restrained motion elsewhere, visitor-controlled scrolling and reduced-motion support.
+
+#### Q47 — Which layout feels right?
+
+A centered, B asymmetric editorial grid, C modular cards, D full-width sections, E fixed sidebar, F editorial grids plus reading columns.
+
+**Recommendation:** F. Use asymmetry on the homepage and comfortable reading widths for long articles.
+
+#### Q48 — How should work and research be illustrated?
+
+A screenshots and mockups, B technical diagrams, C interactive data visualizations, D abstract illustrations, E photography, F minimal imagery.
+
+**Recommendation:** B + C with authorized reconstructed mockups when useful. Explain the problem and approach through the visuals.
+
+#### Q49 — What should the RS monogram look like?
+
+A typographic RS., B custom geometry, C interlocking letters, D mathematical or grid-based symbol, E signature, F full name alone.
+
+**Recommendation:** B + D. Keep the mark recognizable at favicon size.
+
+#### Q50 — Which design elements should be excluded?
+
+**Recommendation:** Exclude generic AI imagery, excessive neon gradients, pervasive glass effects, skill percentage bars, typing effects, floating technology logos, excessive rounded cards, unnecessary loading screens, disruptive custom cursors, scroll hijacking, generic stock photography, fabricated statistics or testimonials, and empty filler sections. Invite exceptions to stylistic choices and additional dislikes. Keep factual claims verifiable.
+
+### Round 5 — Case studies and research evidence (deferred)
+
+**All 16 questions are unanswered.** Rujen deferred the entire round. The proposals below remain recommendations. Obtain factual answers for Q52, Q53, Q56, Q57, Q60 and Q62 before drafting claims. Keep unavailable evidence as a private follow-up. No employer material is cleared for publication by this checkpoint.
+
+#### Ycotek
+
+- **Q51 — What should the case study emphasize?** A AI-native analytics for higher education, B translating business needs into data products, C connecting analytics to data infrastructure, D roadmap prioritization under constraints, E multidisciplinary delivery. Recommend A + B + C, using D to show product judgment.
+- **Q52 — Which real roadmap decision best illustrates your judgment?** Recommend one anonymized example covering the problem, alternatives, your decision, reasoning and outcome. Possible tensions include reliability versus new features, technical debt versus scope, capacity versus stakeholder expectations, automation versus oversight, or reuse versus a client-specific request.
+- **Q53 — Which measures can you substantiate and share?** Consider modules, integrations, team composition, releases, processing time, data quality, manual effort, adoption and feedback. Recommend two or three defensible measures. Use scope measures if business impact is confidential.
+- **Q54 — How technical should the story be?** A business strategy, B requirements and workflows, C architecture and ETL, D AI functionality, evaluation and limitations, E a layered account of all applicable areas. Recommend E, distinguishing Rujen’s work from engineering and data science contributions.
+
+#### Sipradi
+
+- **Q55 — What should lead the story?** A executive dashboards, B customer research informing strategy, C B2B and B2C service improvements, D management decisions informed by data, E hands-on analytics. Recommend D + E supported by A and B.
+- **Q56 — Which domains did the dashboards cover and which decisions did they support?** Consider sales, customer experience, after-sales service, inventory, finance, marketing, retention, operational efficiency and branch performance. Recommend one dashboard tied to a specific management decision.
+- **Q57 — What changed after the work?** Consider reporting time, manual effort, satisfaction, service delivery, management visibility, adoption and data consistency. Recommend a documented before-and-after comparison or a supported qualitative outcome.
+- **Q58 — Should the site include a recreated dashboard?** A static mockup, B interactive filters and drill-downs, C data transformation walkthrough, D interactive visualization with methodology, E written case only. Recommend D using independent visuals and synthetic data with no confidential details.
+
+#### Leapfrog
+
+- **Q59 — Which leadership capabilities should stand out?** A distributed international teams, B product ownership and backlogs, C Agile and Scrum leadership, D healthcare and EdTech delivery, E stakeholder negotiation, F mentoring, G regulated delivery risks. Recommend A + B + E + G, with F in support.
+- **Q60 — What was your leadership scope?** Ask about simultaneous teams, sizes, products, locations, engagement duration, release frequency, people mentored and difficult delivery situations. Recommend verifiable, shareable measures of scope and complexity. Accurate ranges are welcome.
+
+#### Academic and independent research
+
+- **Q61 — Which research should lead?** Recommended order is Nepal Stock Exchange prediction (CNN), South Asian digital adoption and economic growth (Difference-in-Differences), macroeconomic input–output analysis (Python), then external borrowing and foreign exchange reserves (OLS regression).
+- **Q62 — What is the status of each of those four projects?** A completed assignment, B completed paper, C published research, D unpublished independent research, E working prototype or notebook, F incomplete and worth revisiting, G material unavailable. Recommend labeling each accurately, including peer review status where applicable.
+- **Q63 — Should earlier research be revisited?** Recommend revisiting the NEPSE project as a potential first Lab entry. Explore time-series validation, simple baselines, alternative models, error analysis, interactive visuals, reproducible notebooks and limitations.
+- **Q64 — What research material should be public?** A summaries, B papers, C code and notebooks, D redistributable datasets, E interactive reproductions, F methods and limitations. Recommend all applicable formats subject to ownership, publication rights and research quality.
+
+#### Evidence and credibility
+
+- **Q65 — Should the site include testimonials?** A none, B selected LinkedIn recommendations with permission, C direct testimonials, D both sources. Recommend B if suitable and authorized, secondary to demonstrated work.
+- **Q66 — How should ongoing projects appear?** A completed projects only, B clearly labeled work in progress, C public development journal, D meaningful milestones and experiments, E both B and D. Recommend E once there is substantive material.
+
+### Rounds 6 and 7 — Deferred before questioning
+
+No new decisions were made for either round. The following topics remain for later discussion.
+
+- **Round 6 — Personal narrative and copy.** Refine the personal story, homepage language, About and Now content, launch material and LinkedIn contact wording. Confirm the latest résumé privately.
+- **Round 7 — Technical architecture and publishing.** Decide architecture, authoring workflow, interactions, accessibility and performance checks, GitHub Pages configuration, domain preservation and isolated preview process. Verify the publishing source and exclude private documents from any public build.
+
+### Final brief — Pending
+
+Resolve any visual preferences that conflict with readability or accessibility. Present the complete brief for explicit approval before any redesign work. Keep deployment separate from design approval.
+
+---
+
 ## Choose a starting point
 
 - **Restore the exact site** with the PowerShell steps below. Only this Markdown file and Python 3 are needed. No downloads, Git account or original project folder are required.
