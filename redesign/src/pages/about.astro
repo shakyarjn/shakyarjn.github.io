@@ -1,21 +1,28 @@
 ---
 import Layout from "../Layout.astro";
+import Graphic from "../Graphic.astro";
 import { profile } from "../library";
 const Bio = profile["./profile/about.md"].Content;
 const Now = profile["./profile/now.md"]?.Content;
 ---
 
-<Layout title="About">
+<Layout
+  title="About"
+  description="How Rujen Shakya moved from customer interviews in Nepal to leading software teams and managing AI and data products for higher education."
+>
   <div class="wrap">
-    <section class="opening">
-      <div class="meta">About me</div>
-      <h1>
-        Rujen Shakya<span>.</span>
-      </h1>
-      <p class="lead">
-        I work at the intersection of product management, data and applied
-        economics.
-      </p>
+    <section class="opening illustrated">
+      <div>
+        <div class="meta">About me</div>
+        <h1>
+          Rujen Shakya<span>.</span>
+        </h1>
+        <p class="lead">
+          I’m a product manager interested in how people make decisions and how
+          we can tell whether a product helps.
+        </p>
+      </div>
+      <Graphic kind="radar" />
     </section>
     <section class="pair">
       <h2 class="label">My story</h2>
@@ -38,12 +45,12 @@ const Now = profile["./profile/now.md"]?.Content;
         </p>
         <h3>Plan with the team.</h3>
         <p>
-          I work with engineers to understand dependencies and fit the scope to
-          the team’s experience and capacity.
+          I ask engineers what needs to happen first and what we can
+          realistically deliver with the time and skills we have.
         </p>
       </div>
     </section>
-    <section class="pair">
+    <section class="pair" id="experience">
       <h2 class="label">Experience</h2>
       <div class="timeline">
         {[
@@ -66,9 +73,10 @@ const Now = profile["./profile/now.md"]?.Content;
           ["2014 – 2016", "Worldlink", "Sales Executive"],
         ].map(([dates, name, role]) => (
           <div>
-            <span class="meta">{dates}</span>
-            <h3>{name}</h3>
-            <p>{role}</p>
+            <h3>{role}</h3>
+            <p>
+              <strong>{name}</strong> <span class="meta">{dates}</span>
+            </p>
           </div>
         ))}
         <a class="link" href="/work/">
@@ -83,7 +91,7 @@ const Now = profile["./profile/now.md"]?.Content;
         <p>
           Master’s · Kathmandu University School of Management
           <br />
-          Economics and quantitative techniques
+          Economics and Quantitative Techniques
         </p>
         <h3>Computing</h3>
         <p>L4DC and L5DC · NCC Education, UK</p>
@@ -103,11 +111,11 @@ const Now = profile["./profile/now.md"]?.Content;
       <h2 class="label">Outside work</h2>
       <div>
         <p class="lead">
-          Running is one way I build community in Patan, Lalitpur.
+          I founded The TFM Crew, a running club based in Patan, Lalitpur.
         </p>
         <p>
-          I founded The TFM Crew, a local running club. Away from work, I also
-          enjoy travel and exploring ideas in philosophy and economics.
+          I also enjoy travelling and exploring ideas in philosophy and
+          economics.
         </p>
       </div>
     </section>

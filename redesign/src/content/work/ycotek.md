@@ -4,15 +4,15 @@ order: 1
 tag: Ycotek
 year: "2025 – Present"
 title: AI analytics for higher education
-summary: Connecting the questions a university needs to answer with the data its analytics platform needs to deliver.
+summary: I turn a higher education client’s questions into requirements for an AI analytics platform and the data pipelines behind it.
 ---
 
 ## From questions to requirements
 
-For a US higher education organization, I own the roadmaps for an AI analytics product and the pipelines that extract, transform and load its data.
+I manage the roadmaps for two related products at Ycotek. One helps a US higher education organisation analyse its data. The other extracts, transforms and loads that data for analysis.
 
-I work with the client, designers, analysts and engineers to define what a user needs to see. Then I translate that into requirements for the interface and specifications for the data behind it.
+I work with the client and designers to define what a user needs to see. Analysts and data engineers help me identify which data the product needs and how to prepare it.
 
 ## Coordinating delivery
 
-The work spans two backlogs. I prioritize features, identify dependencies between the teams and write acceptance criteria so the team can check the analytics against the original business question.
+I prioritise features across both products and flag work that one team needs to finish before another can proceed. I also write acceptance criteria so we can check whether the results answer the client’s original question.

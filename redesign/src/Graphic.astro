@@ -1,0 +1,455 @@
+---
+interface Props {
+  kind: "radar" | "flow";
+}
+const radar = Astro.props.kind === "radar";
+const skills = [
+  [
+    "Product Management",
+    9,
+    "I set priorities for analytics and data platforms at Ycotek. At Leapfrog, I managed product backlogs for software teams.",
+  ],
+  [
+    "Business Strategy",
+    8,
+    "Customer interviews helped me shape pricing at Worldlink. At Sipradi, I used research to design services for different customer groups.",
+  ],
+  [
+    "Data Analytics",
+    7,
+    "At Sipradi, I prepared data with SQL, Python and Power Query and built Power BI dashboards.",
+  ],
+  [
+    "AI & ML",
+    5,
+    "I manage AI analytics products at Ycotek. In an academic project, I explored whether a neural network could predict the Nepal Stock Exchange index.",
+  ],
+  [
+    "Economics & Econometrics",
+    5,
+    "I studied digital adoption and economic growth in South Asia using difference-in-differences.",
+  ],
+  [
+    "Research",
+    5,
+    "I’ve interviewed prospective customers, studied service experiences and researched the relationship between digital adoption and economic growth.",
+  ],
+  [
+    "Leadership & Delivery",
+    9,
+    "At Leapfrog, I led several Scrum teams across time zones and coached junior project managers.",
+  ],
+  [
+    "Technology & Engineering",
+    6,
+    "I work with engineers to define data specifications, pipeline requirements and acceptance criteria.",
+  ],
+] as const;
+const labels = [
+  "Customer Discovery",
+  "Business Analysis",
+  "Product Delivery",
+  "Data Analytics",
+  "AI Products",
+];
+const jobs = [
+  [
+    "Worldlink",
+    "2014 – 2016",
+    [0, 1],
+    "I interviewed prospective customers to inform product and pricing decisions for small businesses.",
+  ],
+  [
+    "Vianet",
+    "2017 – 2018",
+    [0, 1],
+    "I improved sales processes and trained sales and call centre teams in seven cities across Nepal.",
+  ],
+  [
+    "Leapfrog",
+    "2019 – 2023",
+    [1, 2],
+    "I turned client needs into prioritised backlogs and coordinated software releases for healthcare and education clients.",
+  ],
+  [
+    "Sipradi",
+    "2024 – 2025",
+    [0, 1, 3],
+    "I combined customer research with business analysis and executive reporting.",
+  ],
+  [
+    "Ycotek",
+    "2025 – Present",
+    [2, 3, 4],
+    "I bring product delivery and data analytics together to build AI products for higher education.",
+  ],
+] as const;
+const point = (i: number, r: number) => [
+  300 + Math.sin((i * Math.PI) / 4) * r,
+  244 - Math.cos((i * Math.PI) / 4) * r,
+];
+const polygon = (r?: number) =>
+  skills.map((s, i) => point(i, (r ?? s[1]) * 16.5).join(",")).join(" ");
+const positions = [
+  [50, 6],
+  [80, 18],
+  [90, 50],
+  [80, 82],
+  [50, 94],
+  [20, 82],
+  [10, 50],
+  [20, 18],
+];
+const connections = jobs.flatMap(([, , links], i) =>
+  links.map((k, j) => ({
+    i,
+    k,
+    start: 64 + i * 86 + (j - (links.length - 1) / 2) * 16,
+  })),
+);
+const items = radar
+  ? skills.map(([title, score, detail]) => ({
+      title,
+      detail,
+      sub: score + "/10",
+    }))
+  : jobs.map(([title, sub, , detail]) => ({ title, detail, sub }));
+const initial = radar ? 0 : 4;
+---
+
+<div class:list={["graphic", radar ? "radar" : "flow"]}>
+  <figure
+    aria-label={
+      radar
+        ? "Self-assessed competencies on a ten-point scale"
+        : "Career experience by discipline"
+    }
+  >
+    <div class="plot">
+      {radar ? (
+        <svg viewBox="0 0 600 488" aria-hidden="true">
+          {Array.from({ length: 10 }, (_, i) => (
+            <polygon
+              points={polygon(i + 1)}
+              fill="none"
+              stroke="currentColor"
+              stroke-opacity={i % 2 ? 0.39 : 0.16}
+              stroke-width="1"
+            />
+          ))}
+          {skills.map((_, i) => (
+            <line
+              x1="300"
+              y1="244"
+              x2={point(i, 165)[0]}
+              y2={point(i, 165)[1]}
+              stroke="currentColor"
+              opacity=".4"
+            />
+          ))}
+          <polygon
+            class="surface"
+            points={polygon()}
+            fill="var(--accent)"
+            fill-opacity=".16"
+            stroke="var(--accent)"
+            stroke-width="2.6"
+          />
+          {skills.map((s, i) => (
+            <g
+              transform={"translate(" + point(i, s[1] * 16.5).join(" ") + ")"}
+              data-mark={i}
+              class:list={{ chosen: i === initial }}
+            >
+              <circle r="15" class="halo" fill="var(--accent)" />
+              <circle
+                r="6"
+                fill="var(--accent)"
+                stroke="var(--paper)"
+                stroke-width="2"
+              />
+              <circle r="22" fill="transparent" style="cursor:pointer" />
+            </g>
+          ))}
+        </svg>
+      ) : (
+        <svg
+          preserveAspectRatio="none"
+          viewBox="0 0 600 488"
+          aria-hidden="true"
+        >
+          {connections.map(({ i, k, start }) => {
+            const peers = connections.filter((c) => c.k === k);
+            const end =
+              64 +
+              86 * k +
+              (peers.findIndex((c) => c.i === i) - (peers.length - 1) / 2) * 16;
+            return (
+              <path
+                class:list={["band", { chosen: i === initial }]}
+                data-mark={i}
+                d={
+                  "M169 " +
+                  start +
+                  " C282 " +
+                  start +
+                  " 312 " +
+                  end +
+                  " 435 " +
+                  end
+                }
+                stroke="var(--accent)"
+                stroke-width="14"
+                fill="none"
+              />
+            );
+          })}
+          {[0, 1].map((side) =>
+            jobs.map((job, i) => {
+              const n = side
+                ? connections.filter((c) => c.k === i).length
+                : job[2].length;
+              return (
+                <rect
+                  x={side ? 435 : 163}
+                  width="6"
+                  y={64 + 86 * i - n * 8}
+                  height={n * 16}
+                  rx="2"
+                  fill="var(--accent)"
+                />
+              );
+            }),
+          )}
+        </svg>
+      )}
+      {items.map(({ title, detail, sub }, i) => (
+        <button
+          type="button"
+          style={
+            radar
+              ? "left:" + positions[i][0] + "%;top:" + positions[i][1] + "%"
+              : "top:" + (64 + i * 86) / 4.88 + "%"
+          }
+          aria-pressed={i === initial ? "true" : "false"}
+          data-detail={detail}
+        >
+          {title}
+          <span>{sub}</span>
+        </button>
+      ))}
+      {!radar &&
+        labels.map((l, k) => (
+          <span
+            class="discipline"
+            data-links={connections
+              .filter((c) => c.k === k)
+              .map((c) => c.i)
+              .join(",")}
+            style={"top:" + (64 + k * 86) / 4.88 + "%"}
+          >
+            {l}
+          </span>
+        ))}
+    </div>
+    <figcaption>
+      Fig. {radar ? "02 / Competency profile" : "03 / Career evolution"}
+    </figcaption>
+  </figure>
+  <div class="explanation">
+    <div class="key">
+      {radar
+        ? "Self-assessment out of 10 · Select a skill for an example"
+        : "Select a company to see the skills I used there"}
+    </div>
+    <p aria-live="polite">{items[initial].detail}</p>
+  </div>
+</div>
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>(".graphic")) {
+    const buttons = fig.querySelectorAll<HTMLButtonElement>("button");
+    const marks = fig.querySelectorAll<SVGElement>("[data-mark]");
+    function show(i: number) {
+      buttons.forEach((b, j) =>
+        b.setAttribute("aria-pressed", String(j === i)),
+      );
+      marks.forEach((m) =>
+        m.classList.toggle("chosen", Number(m.dataset.mark) === i),
+      );
+      fig
+        .querySelectorAll<HTMLElement>("[data-links]")
+        .forEach((el) =>
+          el.classList.toggle(
+            "related",
+            el.dataset.links!.split(",").includes(String(i)),
+          ),
+        );
+      fig.querySelector("p")!.textContent = buttons[i].dataset.detail!;
+    }
+    buttons.forEach((b, i) => {
+      b.onclick = b.onfocus = () => show(i);
+      b.onpointerenter = (e) => {
+        if (e.pointerType === "mouse") show(i);
+      };
+    });
+    marks.forEach((m) => {
+      m.onclick = () => show(Number(m.dataset.mark));
+    });
+    show(
+      Array.from(buttons).findIndex(
+        (b) => b.getAttribute("aria-pressed") === "true",
+      ),
+    );
+  }
+</script>
+<style>
+  .graphic {
+    width: 100%;
+    max-width: 630px;
+    justify-self: center;
+    container-type: inline-size;
+  }
+  .graphic figure {
+    position: static;
+    transform: none;
+    margin: 0;
+    width: 100%;
+    display: flow-root;
+  }
+  .graphic figcaption {
+    position: static;
+    color: var(--soft);
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    justify-content: center;
+    margin-top: 26px;
+  }
+  .plot {
+    position: relative;
+    aspect-ratio: 600/488;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    color: var(--soft);
+  }
+  .plot button,
+  .discipline {
+    position: absolute;
+    font-weight: 500;
+    font-size: clamp(12px, 2.55cqw, 16px);
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .plot button {
+    min-height: 40px;
+    transform: translate(-50%, -50%);
+    width: 28%;
+    color: var(--ink);
+    border-radius: 4px;
+  }
+  .radar button:nth-of-type(1),
+  .radar button:nth-of-type(5) {
+    width: 54%;
+  }
+  .radar button:nth-of-type(3),
+  .radar button:nth-of-type(7) {
+    width: 21%;
+  }
+  .plot button span {
+    display: block;
+    color: var(--soft);
+    margin-top: 4px;
+    font:
+      400 clamp(11px, 2.15cqw, 14px)/1.2 "IBM Plex Mono",
+      monospace;
+  }
+  .plot button:is(:hover, [aria-pressed="true"]),
+  .plot button[aria-pressed="true"] span,
+  .related {
+    color: var(--accent);
+  }
+  .halo {
+    opacity: 0.09;
+  }
+  .chosen .halo {
+    opacity: 0.38;
+  }
+  .flow .plot button {
+    left: 0;
+    transform: translateY(-50%);
+    width: 25%;
+    text-align: left;
+  }
+  .discipline {
+    right: 0;
+    width: 25%;
+    transform: translateY(-50%);
+    text-align: left;
+  }
+  .band {
+    opacity: 0.32;
+    cursor: pointer;
+  }
+  .band.chosen {
+    opacity: 0.75;
+  }
+  .explanation {
+    border-top: 1px solid var(--rule);
+    margin-top: 26px;
+    padding-top: 20px;
+  }
+  .key {
+    font:
+      400 12px/1.6 "IBM Plex Mono",
+      monospace;
+    color: var(--accent);
+  }
+  .explanation p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-top: 9px;
+    min-height: 5.1em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .surface {
+      transform-origin: center;
+      animation: expand 0.7s ease-out;
+    }
+    .band,
+    .halo {
+      transition: opacity 0.25s;
+    }
+    @keyframes expand {
+      from {
+        transform: scale(0.68);
+        opacity: 0;
+      }
+    }
+  }
+  @container (max-width:420px) {
+    .radar .plot {
+      margin-block: 68px;
+    }
+    .radar button:nth-of-type(1) {
+      margin-top: -39px;
+    }
+    .radar button:nth-of-type(5) {
+      margin-top: 39px;
+    }
+    .radar button:nth-of-type(7) {
+      width: 25%;
+    }
+    .flow .plot {
+      aspect-ratio: auto;
+      height: 350px;
+    }
+    .flow svg {
+      height: 100%;
+    }
+    .flow .plot button span {
+      font-size: 10px;
+    }
+  }
+</style>

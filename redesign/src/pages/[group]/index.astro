@@ -1,6 +1,7 @@
 ---
 import Layout from "../../Layout.astro";
 import List from "../../List.astro";
+import Graphic from "../../Graphic.astro";
 import { active, display } from "../../library";
 export function getStaticPaths() {
   return active.map((group) => ({ params: { group } }));
@@ -8,14 +9,31 @@ export function getStaticPaths() {
 const { group } = Astro.params;
 ---
 
-<Layout title={display(group)}>
+<Layout
+  title={display(group)}
+  description={
+    group === "work"
+      ? "Rujen Shakya’s work in higher education analytics, customer research, executive reporting and software delivery at Ycotek, Sipradi and Leapfrog."
+      : undefined
+  }
+>
   <div class="wrap">
-    <section class="opening">
-      <div class="meta">Rujen Shakya</div>
-      <h1>
-        {display(group)}
-        <span>.</span>
-      </h1>
+    <section class:list={["opening", { illustrated: group === "work" }]}>
+      <div>
+        <div class="meta">Rujen Shakya</div>
+        <h1>
+          {display(group)}
+          <span>.</span>
+        </h1>
+        {group === "work" && (
+          <p class="lead">
+            I’ve worked on decisions as different as how to price a service,
+            what to ship in a software release and which questions an analytics
+            platform should answer.
+          </p>
+        )}
+      </div>
+      {group === "work" && <Graphic kind="flow" />}
     </section>
     <section class="pair">
       <h2 class="label">
