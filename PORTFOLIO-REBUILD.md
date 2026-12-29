@@ -4,9 +4,9 @@ Snapshot dated 27 December 2026 · Product Manager, AI & Data · Lalitpur, Nepal
 
 Keep this original Markdown file. It contains the public copy, design decisions, build sequence, acceptance checks and a complete offline archive of all 13 site files. A rendered copy or PDF may omit the archive. Later edits to the website will not update this snapshot.
 
-## Portfolio redesign interview checkpoint — 27 December 2026
+## Portfolio redesign interview checkpoint — 29 December 2026
 
-**Private working notes. Keep this file out of published site assets.** The interview is paused. This checkpoint supersedes the earlier interview state in `portfolio-interview.md`. The original guide resumes at [Choose a starting point](#choose-a-starting-point) and describes the existing site. Its restore instructions apply only when explicitly restoring that snapshot.
+**Private working notes. Keep this file out of published site assets.** The interview is paused. Use [portfolio-interview.md](portfolio-interview.md) as the primary working checkpoint. The original guide resumes at [Choose a starting point](#choose-a-starting-point) and describes the existing site. Its restore instructions apply only when explicitly restoring that snapshot.
 
 | Round | Subject | Status |
 |---|---|---|
@@ -14,14 +14,24 @@ Keep this original Markdown file. It contains the public copy, design decisions,
 | 2 | Personal brand | Complete |
 | 3 | Structure and content | Complete |
 | 4 | Visual identity | Complete, open to later revision |
-| 5 | Case studies and research | Deferred, Q51–Q66 unanswered |
-| 6 | Personal narrative and copy | Deferred before questioning |
-| 7 | Technical architecture and publishing | Deferred before questioning |
-| Final | Complete brief and approval | Pending |
+| 5 | Case studies and research | Q51–Q52 answered, Q53–Q66 deferred |
+| 6 | Personal narrative and copy | Answered, follow-ups deferred |
+| 7 | Technical architecture and publishing | Q77–Q89 complete |
+| 8 | First release | Q95 A, Q96 deferred, Q97 complete, Q98 launch deferred |
 
 ### Resume in a new chat
 
-> Use $grilling and read PORTFOLIO-REBUILD.md. Rounds 1–4 are complete. Rounds 5–7 were deferred. Resume from Round 5 unless I specify otherwise. Preserve all confirmed decisions and keep recommendations separate from approvals. Do not implement the redesign until I approve the complete brief. Use a separate development branch and leave the live website untouched.
+> Read portfolio-interview.md and resume the Jira backlog access check. Keep it read-only and leave the website unpublished.
+
+### Current task — Jira access · 29 December 2026
+
+Rujen asked whether the [SCRUM project backlog on board 1](https://shakyarjn.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog) is accessible. The page returned HTTP 200, but the backlog endpoint returned HTTP 401 Unauthorized. Browser access was unavailable. The Atlassian plugin was suggested. No authenticated connection was confirmed. No issues were read or modified.
+
+**Next step** — Check whether Atlassian is now connected to `shakyarjn.atlassian.net`. If connected, verify read access to board 1 and its backlog, then report the result. If access is still unavailable, explain what connection or permission is missing. The local [website content backlog](docs/content-backlog.md) is separate from Jira. Do not create, edit or transition issues without a new request.
+
+**Portfolio paused** — Q98 deferred launch. The redesign was pushed to GitHub on `redesign/astro-portfolio` at `25fbfd1`. Continue website work locally only when requested. Keep the notes local and the live site unchanged.
+
+On December 28, Rujen liked the static homepage concept with the original navy and teal palette, editorial serif typography, geometric RS monogram, a Himalayan landscape drawn with data points, minimalist navigation, asymmetric layout and “Product Manager. Researcher. Builder.” On December 29, Rujen answered Q51–Q52 and requested Round 6. Return to the remainder of Round 5 later.
 
 When Rujen resumes, incorporate any new answers first. Ask independent questions together, recommend an answer that “yes” accepts, then wait. Look up available facts before asking. Revisit only decisions affected by new answers.
 
@@ -33,7 +43,7 @@ The résumé described 5+ years in product and agile delivery. It covered Ycotek
 
 The existing single page uses “Rujen S.”, navy and teal, an animated network sphere, three expandable work summaries, research under Education, and email and LinkedIn links. Its project illustrations are conceptual. The redesign decisions below take precedence for future work.
 
-At interview time the local branch was `rs_26`. The remote pointed to `shakyarjn/shakyarjn.github.io`, and the cached remote `main` contained a CNAME for `www.shakyarujen.com.np`. The actual Pages publishing source was unverified. Check it before development. Keep the live site, domain and deployment settings untouched. This checkpoint authorizes documentation only.
+At interview time the local branch was `rs_26`. The remote pointed to `shakyarjn/shakyarjn.github.io`, and the cached remote `main` contained a CNAME for `www.shakyarujen.com.np`. See the Q91 update for verification. Keep the live site, domain and deployment settings untouched.
 
 ### Round 1 — Identity, ambition and audience
 
@@ -84,7 +94,7 @@ These are Rujen’s answers, including recommendations he accepted. The percenta
 
 ### Round 4 — Visual identity and art direction (complete)
 
-**Rujen accepted every recommendation in Q37–Q50** and may revisit individual choices later. The alternatives below are retained for context. Approval of the visual direction does not authorize implementation.
+**Rujen accepted Q37–Q50 and later revised Q40** and may revisit individual choices later. The alternatives below are retained for context. Approval of the visual direction does not authorize implementation.
 
 #### Q37 — Which design directions should dominate?
 
@@ -114,7 +124,7 @@ A light only, B dark only, C both with light default, D both with dark default, 
 | D | Monochrome precision | White `#FAFAFA`, black `#111111`, neutral grey `#737373`, signal orange `#D94E20` |
 | E | Academic indigo | Parchment `#F7F6F2`, ink `#191B2A`, indigo `#4338CA`, muted lavender `#A8A3C7` |
 
-**Recommendation:** B with a complementary dark palette if both themes are chosen.
+**Confirmed December 28** — Use the original site’s navy and teal palette in place of Himalayan Mineral. Keep the theme behaviour agreed in Q39.
 
 #### Q41 — Which typography should define the site?
 
@@ -174,9 +184,9 @@ A typographic RS., B custom geometry, C interlocking letters, D mathematical or 
 
 **Recommendation:** Exclude generic AI imagery, excessive neon gradients, pervasive glass effects, skill percentage bars, typing effects, floating technology logos, excessive rounded cards, unnecessary loading screens, disruptive custom cursors, scroll hijacking, generic stock photography, fabricated statistics or testimonials, and empty filler sections. Invite exceptions to stylistic choices and additional dislikes. Keep factual claims verifiable.
 
-### Round 5 — Case studies and research evidence (deferred)
+### Round 5 — Case studies and research evidence (partially complete)
 
-**All 16 questions are unanswered.** Rujen deferred the entire round. The proposals below remain recommendations. Obtain factual answers for Q52, Q53, Q56, Q57, Q60 and Q62 before drafting claims. Keep unavailable evidence as a private follow-up. No employer material is cleared for publication by this checkpoint.
+**Q51 accepted. Q52 answered (A + B + C).** Stakeholders wanted the newest AI models and infrastructure and multiple ML models for a sales pitch. Rujen highlighted noise in the data and assessed implementation risks against engineering capacity, skills and past experience. The resulting roadmap prioritized making data reliable for analysis and ML, then building the analytics product and supporting data and AI infrastructure. This records a planning decision. Implementation and outcomes are unverified. Q53 measures need further thought. Q54–Q66 remain unanswered. No employer material is cleared for publication.
 
 #### Ycotek
 
@@ -209,16 +219,61 @@ A typographic RS., B custom geometry, C interlocking letters, D mathematical or 
 - **Q65 — Should the site include testimonials?** A none, B selected LinkedIn recommendations with permission, C direct testimonials, D both sources. Recommend B if suitable and authorized, secondary to demonstrated work.
 - **Q66 — How should ongoing projects appear?** A completed projects only, B clearly labeled work in progress, C public development journal, D meaningful milestones and experiments, E both B and D. Recommend E once there is substantive material.
 
-### Rounds 6 and 7 — Deferred before questioning
+### Round 6 — Personal narrative and copy (answered)
 
-No new decisions were made for either round. The following topics remain for later discussion.
+Rujen accepted the following directions. Final wording and publication still require brief approval.
 
-- **Round 6 — Personal narrative and copy.** Refine the personal story, homepage language, About and Now content, launch material and LinkedIn contact wording. Confirm the latest résumé privately.
-- **Round 7 — Technical architecture and publishing.** Decide architecture, authoring workflow, interactions, accessibility and performance checks, GitHub Pages configuration, domain preservation and isolated preview process. Verify the publishing source and exclude private documents from any public build.
+- Q67 D — “I build AI and data products that help people make decisions. My research explores how technology shapes economies, especially in South Asia.”
+- Q68 Yes — short first-person homepage narrative (60–100 words) about what people need to make better decisions, linking to About.
+- Q69 E led by C — open About with a turning point, then include a concise career timeline, education and personal interests.
+- Q70 — The story developed in stages. At Worldlink and Vianet, sales, interviews and primary research brought Rujen face to face with customer pain points. He learned that addressing them is the purpose of building solutions. At Leapfrog, software delivery, product ownership and engineering team leadership showed him how technology can address business and customer problems. At Sipradi, he dug into analytics and customer behaviour to ground decisions in evidence. At Ycotek he brought customer problems, product management, AI and data together in AI-native business analytics. At both Sipradi and Ycotek, he drew on applied economics to think about causation and how human behaviour affects the design and adoption of solutions. Further anecdotes optional. No specific causal findings claimed.
+- Q71 Yes — start with the decision, question the data and respect engineering capacity. Include in About.
+- Q72 B + E + G + I + J — travel and exploration, sports and fitness, economics and philosophy, community involvement, personal values and experiences. Rujen founded The TFM Crew, a run club based in Patan, Lalitpur. Revisit the club story and personal details later.
+- Q73 Yes — dated Now section in About covering work, learning and a research question, with reading and projects when available. Specific updates deferred.
+- Q74 Yes — balanced launch. Prioritize introduction, About, experience, verified work summaries, cleared research and LinkedIn. Aim for one or two deep dives when ready. Writing and demos optional at launch.
+- Q75 Yes — first essay direction “Before You Build an AI Product, Understand Your Data”. Revisit details later. Keep employer information private.
+- Q76 Yes — “Working on an AI product or researching technology in South Asia? I’d love to compare notes.” Link “Connect on LinkedIn ↗”.
 
-### Final brief — Pending
+### Round 7 — Technical architecture and publishing
 
-Resolve any visual preferences that conflict with readability or accessibility. Present the complete brief for explicit approval before any redesign work. Keep deployment separate from design approval.
+[Technology stack picture](docs/technology-stack.png) · [Editable SVG](docs/technology-stack.svg)
+
+Rujen accepted Q77 and Q79–Q86 as recommended and chose D + E for Q78. These are design decisions only. GitHub’s unauthenticated Pages endpoint returned 404 on December 29. See Q91 for the subsequent verification. Confirm the latest résumé privately before finalizing copy.
+
+- Q77 Astro static multipage site with TypeScript, custom CSS, Markdown and MDX.
+- Q78 Notion writing with synchronization plus local Markdown and optional interactive MDX. Include templates and a publishing guide. See Q87–Q89 for the approved workflow.
+- Q79 Canvas landscape with gentle continuous movement, subtle cursor response, static fallback and reduced motion.
+- Q80 Subtle page transitions and reveals, interactive research charts, keyboard-accessible case diagrams, linkable case studies and reading time. Add filters and search as the library grows.
+- Q81 Target WCAG 2.2 AA, keyboard and screen reader access, both themes, reduced motion, text alternatives, touch support and layouts from small phones to ultrawide.
+- Q82 Target Lighthouse performance, accessibility and SEO scores of 95+ each, LCP ≤ 2.5 s, CLS ≤ 0.1 and INP ≤ 200 ms. Local fonts, responsive images, deferred scripts and lightweight animations.
+- Q83 Titles, descriptions, sharing images, generated preview cards, structured data, canonical URLs, sitemap and robots.txt. RSS with first publication. Search Console optional later.
+- Q84 No visitor tracking at launch. Revisit later.
+- Q85 Preserve GitHub Pages and www.shakyarujen.com.np. Publish only reviewed public output. Exclude private documents, résumé source and drafts.
+- Q86 After brief approval, verify hosting, snapshot existing site, isolate development on a new branch, preview locally, review layouts and themes, refine and test. Require explicit deployment approval, verify after launch and retain a rollback plan.
+
+### Round 7 follow-up — approved
+
+Rujen accepted all three recommendations.
+
+- Q87 B — Import one way from Notion into local Markdown. Review changes locally and use the approved Git version for releases.
+- Q88 — Write essays, research summaries, case-study narratives, About, personal stories and Now in Notion. Maintain interactive visualizations, experiments, components, design and configuration locally in Markdown, MDX and code.
+- Q89 C — Manually select and import ready entries, preview the result and approve it before publication. Editing Notion or importing content never triggers publication.
+
+### Round 8 — Q98 answered, launch deferred
+
+Rujen chose Home, About and Work with three summaries for the initial release (Q95), deferred additional personal material (Q96) and approved the editorial review (Q97), now complete. Keep Q53–Q66 deferred.
+
+Q98 — Rujen postponed publishing and requested a GitHub push only. The local branch `redesign/astro-portfolio` tracks `rs_26/redesign/astro-portfolio` at `25fbfd1`. Verified GitHub main remained at `e6a005a`. Continue further changes locally in `redesign/` when requested. Keep updated interview notes and docs local. Do not merge, deploy or repeat the launch question unless Rujen reopens publication.
+
+### Q91 — Approved for isolated development
+
+Rujen answered yes on 29 December 2026. The [brief](docs/portfolio-brief.md) is approved for development only. The [backlog](docs/content-backlog.md) remains deferred. No deployment approval.
+
+**Local preview.** Show the [local preview](http://127.0.0.1:4321/) and gather feedback on the homepage, About and work summaries in both themes. If necessary restart from `redesign/` with `npm run build` then `npm run preview -- --host 127.0.0.1 --port 4321`. See the [development guide](redesign/README.md). Do not repeat Q91 or reopen Q53–Q66 unless requested.
+
+- Local branch `redesign/astro-portfolio` contains an isolated Astro site under `redesign/`. Home, About, Work and three work summaries are ready for review. Unfinished content stays hidden. Manual Notion Markdown export is staged locally for review.
+- The live HTML matched the root of remote main at `e6a005a` except for Cloudflare email protection. GitHub reported a successful Pages run for this commit and the CNAME matches www.shakyarujen.com.np. The settings UI was unavailable. Recheck before release. Local backup archives are in `.git/portfolio-backup-20261229/`.
+- Automated checks covered six pages at four widths, both themes, navigation, reduced motion and axe. The mobile Lighthouse homepage run scored 97 performance, 100 accessibility and 100 SEO. Manual screen reader review and field measurements remain open.
 
 ---
 
