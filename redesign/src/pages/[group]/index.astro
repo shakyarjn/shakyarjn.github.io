@@ -1,0 +1,27 @@
+---
+import Layout from "../../Layout.astro";
+import List from "../../List.astro";
+import { active, display } from "../../library";
+export function getStaticPaths() {
+  return active.map((group) => ({ params: { group } }));
+}
+const { group } = Astro.params;
+---
+
+<Layout title={display(group)}>
+  <div class="wrap">
+    <section class="opening">
+      <div class="meta">Rujen Shakya</div>
+      <h1>
+        {display(group)}
+        <span>.</span>
+      </h1>
+    </section>
+    <section class="pair">
+      <h2 class="label">
+        {group === "work" ? "Selected projects" : "All entries"}
+      </h2>
+      <List group={group} />
+    </section>
+  </div>
+</Layout>

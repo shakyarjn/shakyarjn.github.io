@@ -1,0 +1,96 @@
+---
+import Layout from "../Layout.astro";
+import List from "../List.astro";
+import { active, display } from "../library";
+---
+
+<Layout>
+  <section class="wrap hero">
+    <div class="intro">
+      <div class="place meta">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0" />
+          <circle cx="12" cy="10" r="2.7" />
+        </svg>
+        Lalitpur, Nepal
+      </div>
+      <h1>
+        Rujen Shakya<span>.</span>
+      </h1>
+      <p class="roles">Product Manager. Researcher. Builder.</p>
+      <p class="summary">
+        I build AI and data products that help people make decisions. My
+        research explores how technology shapes economies, especially in South
+        Asia.
+      </p>
+      <a class="cta" href="#work">
+        Explore work <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <figure>
+      <canvas aria-hidden="true" width="1540" height="1080"></canvas>
+      <figcaption>
+        <span>Fig. 01 &nbsp; / &nbsp; Himalayan contours</span>
+        <button hidden class="pause" aria-label="Pause animation">
+          Ⅱ
+        </button>
+      </figcaption>
+    </figure>
+  </section>
+  <div class="wrap">
+    <section class="pair">
+      <h2 class="label">About me</h2>
+      <div>
+        <p class="lead">
+          I started my career asking customers what made their work difficult.
+        </p>
+        <p>
+          Later, leading software teams, I learned how to turn those
+          conversations into products. Working with customer data raised another
+          question for me. How do we know whether a solution actually helped?
+        </p>
+        <p>
+          I draw on product management, data analysis and applied economics to
+          understand what people need, what the evidence supports and what a
+          team can build.
+        </p>
+        <a class="link" href="/about/">
+          More about me ↗
+        </a>
+      </div>
+    </section>
+    {active.map((g) => (
+      <section class="pair" id={g}>
+        <h2 class="label">{g === "work" ? "Selected work" : display(g)}</h2>
+        <div>
+          <List group={g} limit={3} />
+          <a class="link" href={"/" + g + "/"}>
+            All {g} ↗
+          </a>
+        </div>
+      </section>
+    ))}
+    <section class="pair">
+      <h2 class="label">Outside work</h2>
+      <div>
+        <p class="lead">
+          I founded The TFM Crew, a running club in Patan, Lalitpur.
+        </p>
+        <a class="link" href="/about/#beyond">
+          Life beyond work ↗
+        </a>
+      </div>
+    </section>
+  </div>
+  <script>
+    import "../terrain";
+  </script>
+</Layout>

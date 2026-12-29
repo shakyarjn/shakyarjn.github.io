@@ -1,0 +1,39 @@
+---
+import Layout from "../../Layout.astro";
+import { entries, display } from "../../library";
+export function getStaticPaths() {
+  return entries.map(({ group, slug }) => ({ params: { group, slug } }));
+}
+const post = entries.find(
+  (e) => e.slug === Astro.params.slug && e.group === Astro.params.group,
+)!;
+const { Content, group, tag, title, summary, year, minutes } = post;
+---
+
+<Layout title={title} description={summary} article>
+  <article class="wrap">
+    <div class="opening">
+      <a class="meta" href={"/" + group + "/"}>
+        ← {display(group)}
+      </a>
+      <h1>
+        {title}
+        <span>.</span>
+      </h1>
+      <p class="lead">{summary}</p>
+    </div>
+    <div class="pair">
+      <div class="meta">
+        {tag}
+        <br />
+        {year} · {minutes} min read
+      </div>
+      <div class="prose">
+        <Content />
+        <a class="link" href={"/" + group + "/"}>
+          ← All {group}
+        </a>
+      </div>
+    </div>
+  </article>
+</Layout>

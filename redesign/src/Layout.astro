@@ -1,0 +1,189 @@
+---
+import "./style.css";
+import { active, display, origin } from "./library";
+const {
+  title,
+  description = "Rujen Shakya, a product manager in Lalitpur, Nepal working with AI, analytics and applied economics.",
+  article = false,
+} = Astro.props;
+const path = Astro.url.pathname;
+const full = title
+  ? title + " — Rujen Shakya"
+  : "Rujen Shakya — Product Manager, Researcher, Builder";
+const linkedin = "https://www.linkedin.com/in/shakyarujen";
+const links = ["home", "about", ...active, "contact"];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark")
+          document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {path === "/" && <script is:inline>
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.fetchPriority = "high";
+      preload.href =
+        "/terrain-" +
+        (document.documentElement.dataset.theme ||
+          (matchMedia("(prefers-color-scheme:dark)").matches
+            ? "dark"
+            : "light")) +
+        ".webp";
+      document.head.append(preload);
+    </script>}
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/rs.svg" />
+    <link rel="canonical" href={origin + path} />
+    <meta property="og:title" content={full} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={origin + path} />
+    <meta property="og:image" content={origin + path + "share.png"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {active.includes("writing") && (
+      <link rel="alternate" type="application/rss+xml" href="/rss.xml" />
+    )}
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": article ? "Article" : "ProfilePage",
+        url: origin + path,
+        headline: full,
+        [article ? "author" : "mainEntity"]: {
+          "@type": "Person",
+          name: "Rujen Shakya",
+          sameAs: [linkedin],
+        },
+      }).replaceAll("<", "\\u003c")}
+    />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="wrap">
+      <a class="logo" href="/" aria-label="Rujen Shakya home">
+        <svg
+          viewBox="0 0 62 38"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+          aria-hidden="true"
+        >
+          <path d="M4 35V4H20A8 8 0 0 1 20 20H12L27 35" />
+          <path
+            stroke="var(--accent)"
+            d="M58 4H43A7.5 7.5 0 0 0 43 19H49A7.5 7.5 0 0 1 49 34H34"
+          />
+        </svg>
+      </a>
+      <nav id="nav" aria-label="Main">
+        {links.map((l) => (
+          <a
+            href={
+              l === "home" ? "/" : l === "contact" ? "#contact" : "/" + l + "/"
+            }
+            aria-current={
+              (l === "home" ? path === "/" : path.startsWith("/" + l + "/"))
+                ? "page"
+                : undefined
+            }
+          >
+            {display(l)}
+          </a>
+        ))}
+      </nav>
+      <button
+        class="theme"
+        aria-label="Switch colour theme"
+        title="Switch colour theme"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </g>
+          <path class="moon" d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z" />
+        </svg>
+      </button>
+      <button class="menu" aria-expanded="false" aria-controls="nav">
+        Menu
+      </button>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap" id="contact">
+      <div class="pair">
+        <h2 class="label">Contact</h2>
+        <div>
+          <p class="lead">
+            Working on an AI product or researching technology in South Asia?
+            I’d love to compare notes.
+          </p>
+          <a class="link" href={linkedin}>
+            Connect on LinkedIn ↗
+          </a>
+        </div>
+      </div>
+      <div class="base">
+        <span>© {new Date().getFullYear()} Rujen Shakya</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const theme = document.querySelector<HTMLButtonElement>(".theme")!;
+      const mode = () => getComputedStyle(root).colorScheme;
+      const sync = () => {
+        theme.title = theme.ariaLabel =
+          "Switch to " + (mode() === "dark" ? "light" : "dark") + " theme";
+      };
+      sync();
+      matchMedia("(prefers-color-scheme: dark)").addEventListener(
+        "change",
+        sync,
+      );
+      theme.onclick = () => {
+        root.dataset.theme = mode() === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("theme", root.dataset.theme);
+        } catch {}
+        sync();
+        window.dispatchEvent(new Event("repaint"));
+      };
+      const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+      const toggle = (open: boolean) => {
+        menu.setAttribute("aria-expanded", String(open));
+        menu.textContent = open ? "Close" : "Menu";
+        document.querySelector("nav")!.classList.toggle("open", open);
+      };
+      menu.onclick = () => {
+        const open = menu.getAttribute("aria-expanded") !== "true";
+        toggle(open);
+        if (open) document.querySelector<HTMLAnchorElement>("nav a")!.focus();
+      };
+      document.querySelector("nav")!.onclick = () => toggle(false);
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          menu.getAttribute("aria-expanded") === "true"
+        ) {
+          toggle(false);
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

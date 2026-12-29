@@ -1,0 +1,115 @@
+---
+import Layout from "../Layout.astro";
+import { profile } from "../library";
+const Bio = profile["./profile/about.md"].Content;
+const Now = profile["./profile/now.md"]?.Content;
+---
+
+<Layout title="About">
+  <div class="wrap">
+    <section class="opening">
+      <div class="meta">About me</div>
+      <h1>
+        Rujen Shakya<span>.</span>
+      </h1>
+      <p class="lead">
+        I work at the intersection of product management, data and applied
+        economics.
+      </p>
+    </section>
+    <section class="pair">
+      <h2 class="label">My story</h2>
+      <div class="prose">
+        <Bio />
+      </div>
+    </section>
+    <section class="pair">
+      <h2 class="label">How I think</h2>
+      <div class="prose">
+        <h3>Start with the decision.</h3>
+        <p>
+          Before defining a feature, I ask who will use it and what they need to
+          decide.
+        </p>
+        <h3>Question the data.</h3>
+        <p>
+          I look for gaps in what we measure and ask what else might explain the
+          pattern we see.
+        </p>
+        <h3>Plan with the team.</h3>
+        <p>
+          I work with engineers to understand dependencies and fit the scope to
+          the team’s experience and capacity.
+        </p>
+      </div>
+    </section>
+    <section class="pair">
+      <h2 class="label">Experience</h2>
+      <div class="timeline">
+        {[
+          ["2025 – Present", "Ycotek", "Product Manager, AI and Data"],
+          [
+            "2024 – 2025",
+            "Sipradi",
+            "Business Analytics & Intelligence, Customer Experience",
+          ],
+          [
+            "2019 – 2023",
+            "Leapfrog",
+            "Project Manager, Scrum Master and Product Owner",
+          ],
+          [
+            "2017 – 2018",
+            "Vianet",
+            "Senior Subject Matter Expert and Business Analyst",
+          ],
+          ["2014 – 2016", "Worldlink", "Sales Executive"],
+        ].map(([dates, name, role]) => (
+          <div>
+            <span class="meta">{dates}</span>
+            <h3>{name}</h3>
+            <p>{role}</p>
+          </div>
+        ))}
+        <a class="link" href="/work/">
+          Explore work ↗
+        </a>
+      </div>
+    </section>
+    <section class="pair">
+      <h2 class="label">Education</h2>
+      <div class="prose">
+        <h3>Business and Economics</h3>
+        <p>
+          Master’s · Kathmandu University School of Management
+          <br />
+          Economics and quantitative techniques
+        </p>
+        <h3>Computing</h3>
+        <p>L4DC and L5DC · NCC Education, UK</p>
+        <h3>Business Studies</h3>
+        <p>Bachelor’s · Tribhuvan University, Nepal</p>
+      </div>
+    </section>
+    {Now && (
+      <section class="pair">
+        <h2 class="label">Now</h2>
+        <div class="prose">
+          <Now />
+        </div>
+      </section>
+    )}
+    <section id="beyond" class="pair">
+      <h2 class="label">Outside work</h2>
+      <div>
+        <p class="lead">
+          Running is one way I build community in Patan, Lalitpur.
+        </p>
+        <p>
+          I founded The TFM Crew, a local running club. Away from work, I also
+          enjoy travel and exploring ideas in philosophy and economics.
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
