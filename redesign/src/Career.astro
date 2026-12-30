@@ -1,0 +1,180 @@
+---
+const milestones = [
+  {
+    title: "Understanding People",
+    description: "I started my career trying to understand what drives people to make a purchase, what gets in their way, and how the right products and processes can make their lives easier.",
+  },
+  {
+    title: "Building Solutions",
+    description: "That curiosity shaped how I approached product decisions and led engineering teams to deliver solutions.",
+  },
+  {
+    title: "Investigating Business Problems",
+    description: "It eventually took me into business intelligence and customer experience analytics, where I investigated declines in sales and service performance in the automotive industry, uncovered process gaps, and advised teams on how to address them.",
+  },
+  {
+    title: "Scaling Intelligence",
+    description: "Today, I own product roadmaps for an AI-native data analytics platform that helps businesses identify sales declines, understand their underlying causes, and determine what to do next.",
+  },
+];
+// Grid columns start 26% apart, including the 4% gap.
+const route = "M12 144 c140 0 172 -36 312 -36 s172 -36 312 -36 s172 -36 312 -36";
+---
+<section class="career" aria-labelledby="about-title">
+  <div class="heading">
+    <h2 class="label" id="about-title">About me</h2>
+    <button type="button" class="meta" hidden aria-label="Replay career milestones">
+      <span aria-hidden="true">↻</span> Replay
+    </button>
+  </div>
+  <p class="lead">The questions stayed the same.<br /><em>The scale changed.</em></p>
+  <svg viewBox="0 0 1200 180" aria-hidden="true">
+    <defs>
+      <linearGradient id="ridge" x2="0" y2="1">
+        <stop stop-color="currentColor" stop-opacity=".21" />
+        <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <g stroke="url(#ridge)">
+      {Array.from({length: 22}, (_, i) => (
+        <path transform={`translate(0 ${i * 5}) scale(1 ${1 - i * .033})`}
+          d="M0 160 C145 20 210 188 404 102 S625 177 801 92 S1050 148 1200 0" />
+      ))}
+    </g>
+    <path stroke="var(--rule)" stroke-width="2" d={route} />
+    <path class="route" stroke="currentColor" stroke-width="2.5" pathLength="1" d={route} />
+    {milestones.map((_, i) => (
+      <g class="point" transform={`translate(${12 + 312*i} ${144 - 36*i})`} style={`--index:${i}`}>
+        <circle class="halo" r="17" fill="currentColor" />
+        <circle r="10" fill="var(--paper)" stroke="currentColor" stroke-width="2" />
+        <circle r="5" fill="currentColor" />
+      </g>
+    ))}
+  </svg>
+  <ol>
+    {milestones.map(({title, description}, i) => (
+      <li style={`--index:${i}`}>
+        <span class="meta number" aria-hidden="true">0{i+1}</span>
+        <h3>{title.split(" ")[0]} <span>{title.slice(title.indexOf(" ") + 1)}</span></h3>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="closing">The questions I ask have stayed much the same. The scale at which I solve them has changed.</p>
+  <a class="link" href="/about/">More about me ↗</a>
+</section>
+
+<script>
+  const career = document.querySelector<HTMLElement>(".career")!;
+  const replay = career.querySelector("button")!;
+  function play() {
+    observer.disconnect();
+    career.classList.remove("waiting", "drawing");
+    void career.offsetWidth;
+    career.classList.add("drawing");
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) play();
+  }, {rootMargin: "0px 0px -15% 0px"});
+  career.classList.add("waiting");
+  observer.observe(career.querySelector("ol")!);
+  replay.hidden = false;
+  replay.addEventListener("click", play);
+</script>
+
+<style>
+  @font-face {
+    font-family: "Newsreader Variable";
+    src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2");
+    font-style: italic;
+    font-weight: 200 800;
+  }
+  .career {
+    --step: 1.1s;
+    border-top: 1px solid var(--rule);
+    padding: clamp(56px, 5vw, 84px) 0;
+  }
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-bottom: 22px;
+  }
+  .label { margin: 0; align-self: center; }
+  button { padding: 10px 0; color: var(--accent); }
+  button:hover { color: var(--ink); }
+  .lead { font-size: clamp(36px,4.7vw,74px); line-height: 1.06; letter-spacing: -.035em; }
+  em { color: var(--accent); font-weight: 400; }
+  svg { display: block; width: 100%; fill: none; color: var(--accent); }
+  .route { stroke-dasharray: 1; }
+  .halo { opacity: .1; transform-box: fill-box; transform-origin: center; }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 4%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .number { display: block; }
+  h3 { font-size: clamp(22px,2vw,32px); line-height: 1.1; margin: 12px 0 16px; text-wrap: balance; }
+  @media (min-width: 951px) {
+    h3 span { display: block; }
+  }
+  li p { font-size: clamp(15px,1.14vw,18px); line-height: 1.7; }
+  .closing { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 24px; }
+  .link { margin-top: 16px; }
+  @media (max-width: 950px) {
+    svg { display: none; }
+    ol { display: block; margin-top: 36px; }
+    li { position: relative; padding-left: 36px; }
+    li:not(:last-child) { padding-bottom: 32px; }
+    li:not(:last-child)::before, li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 10px;
+      height: 100%;
+      width: 2px;
+      background: var(--rule);
+    }
+    li:not(:last-child)::after { background: var(--accent); transform-origin: top; }
+    .number::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 4px;
+      left: 4px;
+      width: 12px;
+      height: 12px;
+      background: currentColor;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px currentColor;
+    }
+    h3 { margin: 8px 0; }
+    li p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .waiting .route, .waiting li::after { opacity: 0; }
+    .waiting .point, .waiting .number { color: var(--soft); }
+    .drawing .route { animation: draw calc(3 * var(--step)) linear backwards; }
+    .drawing li::after { animation: descend var(--step) linear backwards; }
+    .drawing .point, .drawing .number { animation: light .28s backwards; }
+    .drawing .halo { animation: pulse .85s backwards; }
+    .drawing :is(.point,.number,.halo), .drawing li::after {
+      animation-delay: calc(var(--index) * var(--step));
+    }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes descend { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes light { from { color: var(--soft); } to { color: var(--accent); } }
+    @keyframes pulse {
+      from { opacity: 0; transform: scale(.5); }
+      45% { opacity: .24; transform: scale(1.45); }
+      to { opacity: .1; transform: scale(1); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button { display: none; }
+  }
+</style>

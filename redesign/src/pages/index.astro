@@ -1,5 +1,6 @@
 ---
 import Layout from "../Layout.astro";
+import Career from "../Career.astro";
 import List from "../List.astro";
 import { active, display } from "../library";
 ---
@@ -27,9 +28,8 @@ import { active, display } from "../library";
       </h1>
       <p class="roles">Product Manager. Researcher. Builder.</p>
       <p class="summary">
-        I build AI and data products that help people make decisions. My
-        research explores how technology shapes economies, especially in South
-        Asia.
+        I analyze complex business problems, uncover their root causes through
+        data, and build systems that enable better decision-making.
       </p>
       <a class="cta" href="#work">
         Explore work <span aria-hidden="true">↓</span>
@@ -46,27 +46,7 @@ import { active, display } from "../library";
     </figure>
   </section>
   <div class="wrap">
-    <section class="pair">
-      <h2 class="label">About me</h2>
-      <div>
-        <p class="lead">
-          I started my career asking customers what made their work difficult.
-        </p>
-        <p>
-          When I began leading software teams, those conversations helped me
-          decide what to build. Later, as I studied customer behaviour, I began
-          to ask how we could tell whether those changes helped.
-        </p>
-        <p>
-          Today I draw on data analysis and applied economics to decide what to
-          measure, question what the numbers mean and set priorities with my
-          team.
-        </p>
-        <a class="link" href="/about/">
-          More about me ↗
-        </a>
-      </div>
-    </section>
+    <Career />
     {active.map((g) => (
       <section class="pair" id={g}>
         <h2 class="label">{g === "work" ? "Selected work" : display(g)}</h2>
