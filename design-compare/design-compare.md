@@ -80,7 +80,7 @@ At 390 × 844 pixels, the full name fits on one line. The redesign leaves more s
 | Professional positioning | AI & Data Product Manager | Product Manager, Researcher, Builder |
 | Reading experience | Easy to scan | Suited to longer passages |
 
-## Recommendation
+## Refining the current redesign
 
 Keep Newsreader, Inter and IBM Plex Mono, along with the generous spacing and Himalayan illustration. Together they give the portfolio a distinctive identity that accommodates research, writing and product work.
 
@@ -93,3 +93,52 @@ To give the name and role more emphasis, test these three adjustments at the sam
 | Introduction size | 18.1px | 19px |
 
 The screenshots show the current designs. The suggested adjustments have not been applied.
+
+## LaTeX-inspired typography
+
+LaTeX supports many typefaces. For this portfolio, the choice is how much of the visual character of a research paper to bring to the homepage. Latin Modern Roman gives the strongest traditional LaTeX impression. STIX Two Text offers a way to emphasise applied economics and research while keeping the product work easy to scan.
+
+### Typeface options
+
+| Typeface | Visual character | Where it fits |
+|---|---|---|
+| Space Grotesk (original) | Geometric, technical | Product and engineering projects |
+| Newsreader (current) | Expressive, editorial | Personal introduction and essays |
+| Computer Modern | Classical, academic | Mathematical and scientific papers |
+| Latin Modern Roman | Traditional, scholarly | Research and publications |
+| STIX Two Text | Refined, academic | Economics and technical writing |
+| Libertinus Serif | Literary, scholarly | Essays and research portfolios |
+
+### Font combinations
+
+| Element | Current redesign | Option A · Academic | Option B · Hybrid |
+|---|---|---|---|
+| Name | Newsreader | Latin Modern Roman | STIX Two Text |
+| Professional role | Inter | Inter | Inter |
+| Introduction | Inter | Latin Modern Roman | Inter |
+| Project titles | Newsreader | Latin Modern Roman | STIX Two Text |
+| Research article body | Inter | Latin Modern Roman | STIX Two Text |
+| Navigation and buttons | Inter | Inter | Inter |
+| Dates, categories and captions | IBM Plex Mono | IBM Plex Mono | IBM Plex Mono |
+| Mathematical notation | — | Latin Modern Math | STIX Two Math |
+
+### Design assessment
+
+These scores are subjective impressions on a five-point scale. The academic alternatives have yet to be tested in the browser.
+
+| Quality | Newsreader | Latin Modern Roman | STIX Two Text |
+|---|---:|---:|---:|
+| Academic identity | 3 | 5 | 5 |
+| Contemporary appearance | 5 | 3 | 4 |
+| Fit for product management | 5 | 3 | 4 |
+| Fit for research | 4 | 5 | 5 |
+| Distinctiveness | 4 | 5 | 4 |
+| Expected screen readability | 5 | 3 | 4 |
+
+### Recommendation
+
+**Try Option B first.** STIX Two Text would give the name, project titles and research articles a scholarly tone. Keeping Inter for the role, introduction and controls would preserve the familiar homepage layout. IBM Plex Mono would continue to tie the figure captions to the Himalayan contour illustration.
+
+Using Computer Modern throughout could make the portfolio feel like an academic paper and give the product management work less prominence.
+
+Before switching, compare Newsreader, Latin Modern Roman and STIX Two Text with the same homepage copy and research excerpt. Check whether the full name fits on mobile, how quickly the role stands out on desktop and how comfortably a paragraph reads alongside an equation.
