@@ -24,16 +24,36 @@ import { active, display } from "../library";
         Lalitpur, Nepal
       </div>
       <h1>
-        Rujen Shakya<span>.</span>
+        Rujen S<span>.</span>
       </h1>
-      <p class="roles">Product Manager. Researcher. Builder.</p>
+      <p class="roles">
+        {["Product Manager", "Researcher", "Builder"].map((role, i) => (
+          <span style={`--order: ${i}`}>
+            {role}<span class="role-dot">.</span>{i < 2 ? " " : ""}
+            {i > 0 && (
+              <svg aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none">
+                <path d="M0 0 Q0 10 9 10 H91 Q100 10 100 0" pathLength="1" />
+              </svg>
+            )}
+          </span>
+        ))}
+      </p>
       <p class="summary">
         I analyze complex business problems, uncover their root causes through
         data, and build systems that enable better decision-making.
       </p>
-      <a class="cta" href="#work">
-        Explore work <span aria-hidden="true">↓</span>
-      </a>
+      <div class="hero-actions">
+        <a class="cta" href="#work">
+          Explore My Work <span aria-hidden="true">↓</span>
+        </a>
+        <a class="cta secondary" href="#contact">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="m3 6 9 7 9-7" />
+          </svg>
+          Get In Touch
+        </a>
+      </div>
     </div>
     <figure>
       <canvas aria-hidden="true" width="1540" height="1080"></canvas>

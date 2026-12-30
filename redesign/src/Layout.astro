@@ -11,6 +11,7 @@ const full = title
   ? title + " — Rujen Shakya"
   : "Rujen Shakya — Product Manager, Researcher, Builder";
 const linkedin = "https://www.linkedin.com/in/shakyarujen";
+const email = "shakyarujen1@gmail.com";
 const links = ["home", "about", ...active, "contact"];
 ---
 
@@ -117,9 +118,7 @@ const links = ["home", "about", ...active, "contact"];
           <path class="moon" d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z" />
         </svg>
       </button>
-      <button class="menu" aria-expanded="false" aria-controls="nav">
-        Menu
-      </button>
+      <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"></button>
     </header>
     <main id="main">
       <slot />
@@ -129,12 +128,32 @@ const links = ["home", "about", ...active, "contact"];
         <h2 class="label">Contact</h2>
         <div>
           <p class="lead">
-            Working on an AI product or researching technology in South Asia?
-            I’d love to compare notes.
+            {path === "/"
+              ? "Building AI and data analytics platforms? Let’s talk."
+              : "Working on an AI product or researching technology in South Asia? I’d love to compare notes."}
           </p>
-          <a class="link" href={linkedin}>
-            Connect on LinkedIn ↗
-          </a>
+          {path === "/" ? (
+            <div class="contact-actions">
+              <a class="cta" href={`mailto:${email}`}>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m3 6 9 7 9-7" />
+                </svg>
+                {email}
+              </a>
+              <a class="cta linkedin" href={linkedin}>
+                <svg class="linkedin-mark" aria-hidden="true" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM3.6 2.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM2.4 6v7.6h2.4V6Zm4 0v7.6h2.4V9.8c0-1.1.3-1.9 1.4-1.9 1 0 1.1.9 1.1 2v3.7h2.4V9.4c0-2.1-.5-3.6-2.8-3.6-1.1 0-1.9.6-2.2 1.2V6Z" />
+                </svg>
+                LinkedIn
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" />
+                </svg>
+              </a>
+            </div>
+          ) : (
+            <a class="link" href={linkedin}>Connect on LinkedIn ↗</a>
+          )}
         </div>
       </div>
       <div class="base">
@@ -166,7 +185,7 @@ const links = ["home", "about", ...active, "contact"];
       const menu = document.querySelector<HTMLButtonElement>(".menu")!;
       const toggle = (open: boolean) => {
         menu.setAttribute("aria-expanded", String(open));
-        menu.textContent = open ? "Close" : "Menu";
+        menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         document.querySelector("nav")!.classList.toggle("open", open);
       };
       menu.onclick = () => {

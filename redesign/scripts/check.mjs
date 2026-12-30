@@ -23,9 +23,15 @@ for (const f of pages) {
     throw Error("Unexpected output " + path);
   if (!path.endsWith(".html")) continue;
   const html = readFileSync(path, "utf8");
+  // Only the homepage contact button may expose the public email address.
+  const checkedHtml = path === join(root, "index.html")
+    ? html.replace(/<footer\b[^>]*id="contact"[^>]*>.*?<\/footer>/s, (footer) =>
+        footer.replace('href="mailto:shakyarujen1@gmail.com"', "").replace("shakyarujen1@gmail.com", ""),
+      )
+    : html;
   if (
     /mailto:|shakyarujen1@|private working|D:\/Work|approval pending/i.test(
-      html,
+      checkedHtml,
     )
   )
     throw Error("Private material in " + path);

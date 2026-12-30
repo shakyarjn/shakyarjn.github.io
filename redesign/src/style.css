@@ -59,6 +59,55 @@ p,
 figure {
   margin: 0;
 }
+.hero-actions,
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+.hero-actions .cta,
+.contact-actions .cta {
+  margin: 0;
+  gap: 11px;
+  justify-content: center;
+  min-height: 52px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.hero-actions .secondary,
+.contact-actions .linkedin {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--soft);
+}
+.hero-actions .secondary:hover,
+.contact-actions .linkedin:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.hero-actions svg,
+.contact-actions svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-actions .linkedin-mark {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+@media (max-width: 540px) {
+  .contact-actions .cta {
+    width: 100%;
+    padding-inline: 10px;
+  }
+}
 body {
   font:
     400 18px/1.85 "Inter Variable",
@@ -227,11 +276,71 @@ h1 span {
   color: var(--accent);
 }
 .roles {
+  --role-gap: 0.6em;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--role-gap);
   font-size: clamp(18px, 1.76vw, 28px);
   letter-spacing: normal;
   font-weight: 500;
   margin: 10px 0 28px;
   line-height: 1.55;
+}
+.roles > span {
+  position: relative;
+}
+.role-dot {
+  display: inline-block;
+  color: var(--accent);
+  transform-origin: center 71%;
+}
+.roles svg {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roles > span {
+    animation: role-reveal 400ms ease-out calc(var(--order) * 400ms) backwards;
+  }
+  .role-dot {
+    animation: role-light 320ms ease-out calc(1200ms + var(--order) * 180ms) backwards;
+  }
+  /* Each curve spans its role and the gap back to the previous period. */
+  .roles svg {
+    display: block;
+    position: absolute;
+    top: 1.23em;
+    right: 0.14em;
+    width: calc(100% + var(--role-gap));
+    height: 0.54em;
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    opacity: 0;
+    animation: role-fade 1400ms 1600ms;
+  }
+  .roles path {
+    stroke-width: 0.9;
+    stroke-dasharray: 1;
+    animation: role-connect 450ms linear calc(1150ms + var(--order) * 450ms) backwards;
+  }
+  @keyframes role-reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes role-light {
+    from { color: var(--ink); }
+    50% { color: var(--accent); transform: scale(1.65); }
+    to { transform: scale(1); }
+  }
+  @keyframes role-connect {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes role-fade {
+    0%, 64% { opacity: 0.8; }
+    100% { opacity: 0; }
+  }
 }
 p {
   color: var(--soft);
@@ -502,8 +611,24 @@ article h1 {
   }
   .menu {
     display: block;
-    margin-left: 20px;
-    font-size: 16px;
+    width: 44px;
+    height: 44px;
+    margin: 0 -8px 0 12px;
+  }
+  .menu::before,
+  .menu::after {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    margin: 6px auto;
+  }
+  .menu[aria-expanded="true"]::before {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu[aria-expanded="true"]::after {
+    transform: translateY(-4px) rotate(-45deg);
   }
   nav {
     display: none;
@@ -533,8 +658,7 @@ article h1 {
     font-size: clamp(42px, 13vw, 88px);
   }
   .roles {
-    font-size: clamp(15px, 4.4vw, 24px);
-    text-wrap: balance;
+    font-size: clamp(14px, 4.4vw, 24px);
   }
   .place {
     margin-bottom: 26px;
@@ -542,8 +666,15 @@ article h1 {
   .summary {
     max-width: 48ch;
   }
-  .cta {
+  .hero-actions {
     margin-top: 25px;
+    gap: 12px;
+  }
+  .hero-actions .cta {
+    flex: 1 0 auto;
+    padding-inline: 10px;
+    gap: 7px;
+    font-size: 14px;
   }
   figure {
     position: relative;
